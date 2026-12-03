@@ -21,6 +21,7 @@ This project was developed to practise JavaScript game development, animation, c
 - 🏆 Real-time scoring system.
 - 🔄 Restart functionality without refreshing the webpage.
 - 🎨 Sprite-based graphics using the HTML Canvas API.
+- 🔊 Jumping, collision and score milestone sound effects.
 
 ## 🕹️ Controls
 
@@ -32,21 +33,24 @@ This project was developed to practise JavaScript game development, animation, c
 
 ## 🧠 Skills Learned and Practised
 
-- Using `window.onload` to initialise the game after the webpage loads.
-- Drawing images and objects using the HTML Canvas API.
-- Creating a game loop using `requestAnimationFrame()`.
-- Implementing gravity and velocity-based movement.
-- Creating sprite animations using frame counters.
-- Implementing AABB collision detection.
-- Adjusting collision hitboxes to improve gameplay.
-- Generating random obstacles using `Math.random()`.
-- Managing arrays and JavaScript objects.
-- Handling keyboard input and event listeners.
-- DOM manipulation using JavaScript.
-- Managing and resetting game states.
-- Debugging JavaScript errors using browser developer tools.
-- Writing code comments and documentation.
-- Using Git and GitHub for version control.
+- 🌐 Using `window.onload` to initialise the game after the webpage loads.
+- 🎨 Drawing images and objects using the HTML Canvas API.
+- 🔄 Creating a game loop using `requestAnimationFrame()`.
+- 🧲 Implementing gravity and velocity-based movement.
+- 🎞️ Creating sprite animations using frame counters.
+- 💥 Implementing AABB collision detection.
+- 🎯 Adjusting collision hitboxes to improve gameplay.
+- 🎲 Generating random obstacles using `Math.random()`.
+- 📦 Managing arrays and JavaScript objects.
+- ⌨️ Handling keyboard input and event listeners.
+- 🖥️ DOM manipulation using JavaScript.
+- 🎮 Managing and resetting game states.
+- 🐛 Debugging JavaScript errors using browser developer tools.
+- 📝 Writing code comments and documentation.
+- 🔀 Using Git and GitHub for version control.
+- 🎵 Using the JavaScript Audio API.
+- 🎚️ Controlling audio volume and playback.
+- 🔊 Triggering sound effects based on game events.
 
 ## 🚀 How to Run
 
@@ -60,7 +64,6 @@ This project was developed to practise JavaScript game development, animation, c
 - [ ] 🦖 Add dinosaur ducking and ducking animations.
 - [ ] 🐦 Introduce flying bird obstacles.
 - [ ] 🏆 Implement a high score system using local storage.
-- [ ] 🔊 Add jumping and collision sound effects.
 - [ ] 📈 Gradually increase the game difficulty.
 - [ ] ☁️ Add an animated ground and moving clouds.
 - [ ] 🌗 Implement a day and night cycle.
