@@ -103,6 +103,26 @@ let cloudWidth = 130;
 let cloudHeight = 43;
 let cloudSpeed = 1.5;
 
+// ==================== DAY AND NIGHT CYCLE ====================
+
+// Tracks whether the game is in night mode
+let isNight = false;
+
+// Number of points between day and night transitions
+let dayNightInterval = 500; // every 500 points it changes
+
+// Array used to store stars
+let stars = [];
+
+// Generate 40 stars at random positions
+for (let i = 0; i < 40; i++) {
+    stars.push({
+        x: Math.random() * boardWidth,
+        y: 40 + Math.random() * 180,
+        size: 1 + Math.random() * 2
+    });
+}
+
 // Starting positions of the clouds
 let clouds = [
     { x: 200, y: 60 },
@@ -125,7 +145,6 @@ let gravity = .35;
 
 // Tracks whether the player has lost the game
 let gameOver = false;
-
 
 // Tracks whether the game is paused
 let isPaused = false;
@@ -275,6 +294,12 @@ function update() {
     // Clear the previous frame to prevent overlapping images
     context.clearRect(0, 0, board.width, board.height);
 
+    // Draw the day or night sky
+    drawSky();
+
+    // Make game sprites visible during nighttime
+    context.filter = isNight ? "invert(1)" : "none";
+
     // Draw the animated environment
     drawEnvironment();
 
@@ -380,11 +405,11 @@ if (gameOver) {
 
     // ---------- Score System ----------
 
-    // Set the colour of the score text
-    context.fillStyle = "black";
+    // Reset the sprite filter
+    context.filter = "none";
 
-    // Set the font size and font family
-    context.font = "20px courier";
+    // Adjust score colour based on the time of day
+    context.fillStyle = isNight ? "white" : "black";
 
     // Increase the player's score by one each frame
     score++;
@@ -409,6 +434,53 @@ if (gameOver) {
     // Display high score
     context.fillText("HI: " + highScore, boardWidth - 180, 20);
     
+}
+
+// ==================== SKY RENDERING ====================
+
+// Draw the sky based on the current game score
+function drawSky() {
+
+    // Alternate between daytime and nighttime every 500 points
+    isNight = Math.floor(score / dayNightInterval) % 2 === 1;
+
+    // Set the background colour
+    context.fillStyle = isNight ? "#171923" : "#f7f7f7";
+    context.fillRect(0, 0, boardWidth, boardHeight);
+
+    // Draw nighttime decorations
+    if (isNight) {
+
+        // Draw the stars
+        context.fillStyle = "white";
+
+        for (let star of stars) {
+
+            context.beginPath();
+
+            context.arc(
+                star.x,
+                star.y,
+                star.size,
+                0,
+                Math.PI * 2
+            );
+
+            context.fill();
+        }
+
+        // Draw the moon
+        context.fillStyle = "#f1f0d9";
+        context.beginPath();
+        context.arc(boardWidth - 150, 80, 35, 0, Math.PI * 2);
+        context.fill();
+
+        // Create a crescent moon shape
+        context.fillStyle = "#171923";
+        context.beginPath();
+        context.arc(boardWidth - 135, 65, 32, 0, Math.PI * 2);
+        context.fill();
+    }
 }
 
 // ==================== ENVIRONMENT ANIMATION ====================
@@ -441,6 +513,11 @@ function drawEnvironment() {
             trackWidth,
             trackHeight
         );
+    }
+
+    // Hide clouds during nighttime
+    if (isNight) {
+        return;
     }
 
     // Move and draw each cloud
@@ -628,12 +705,15 @@ function detectCollision(a, b) {
 // Display the game over screen
 function drawGameOver() {
 
+    // Reset the sprite filter
+    context.filter = "none";
+
     // Add a transparent dark overlay
     context.fillStyle = "rgba(0, 0, 0, 0.15)";
     context.fillRect(0, 0, boardWidth, boardHeight);
 
     // Configure text appearance
-    context.fillStyle = "#333";
+    context.fillStyle = isNight ? "white" : "#333";
     context.textAlign = "center";
     context.font = "bold 40px courier";
 
@@ -706,13 +786,17 @@ function togglePause(e) {
         context.textAlign = "left";
     }
 }
-
 // Restart the game
 function restartGame() {
 
     // Reset game state
     gameOver = false;
+    isPaused = false;
     score = 0;
+
+    // Restart during daytime
+    isNight = false;
+    context.filter = "none";
 
     // Reset ducking state and dimensions
     isDucking = false;
