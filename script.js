@@ -30,6 +30,18 @@ let dinoRun1Img;
 let dinoRun2Img;
 let dinoJumpImg;
 
+// Dead dinosaur sprite
+let dinoDeadImg;
+
+// Dinosaur ducking sprites
+let dinoDuck1Img;
+let dinoDuck2Img;
+
+// Ducking dimensions and state
+let duckWidth = 118;
+let duckHeight = 60;
+let isDucking = false;
+
 // Animation settings
 let animationFrame = 0;
 let animationCounter = 0;
@@ -75,7 +87,28 @@ let birdWidth = 70;
 let birdHeight = 48;
 
 // Bird flying height
-let birdY = boardHeight - birdHeight - 100;
+let birdY = boardHeight - birdHeight - 45;
+
+// ==================== ENVIRONMENT ====================
+
+// Ground image and dimensions
+let trackImg;
+let trackX = 0;
+let trackWidth = 1200;
+let trackHeight = 24;
+
+// Cloud image and dimensions
+let cloudImg;
+let cloudWidth = 130;
+let cloudHeight = 43;
+let cloudSpeed = 1.5;
+
+// Starting positions of the clouds
+let clouds = [
+    { x: 200, y: 60 },
+    { x: 600, y: 100 },
+    { x: 1000, y: 45 }
+];
 
 
 // ==================== GAME PHYSICS ====================
@@ -106,7 +139,7 @@ let jumpSound = new Audio("./sounds/jump.mp3");
 let collisionSound = new Audio("./sounds/collision.mp3");
 let pointSound = new Audio("./sounds/point.mp3");
 
-// Set sound volumes
+// Set sound volumes - volume control
 jumpSound.volume = 0.4;
 collisionSound.volume = 0.5;
 pointSound.volume = 0.4;
@@ -153,6 +186,17 @@ window.onload = function() {
     dinoJumpImg = new Image();
     dinoJumpImg.src = "./img/dino-jump.png";
 
+    // Load dead dinosaur sprite
+    dinoDeadImg = new Image();
+    dinoDeadImg.src = "./img/dino-dead.png";
+
+    // Load ducking animation sprites
+    dinoDuck1Img = new Image();
+    dinoDuck1Img.src = "./img/dino-duck1.png";
+
+    dinoDuck2Img = new Image();
+    dinoDuck2Img.src = "./img/dino-duck2.png";
+
     // Load the first cactus sprite
     cactus1Img = new Image();
     cactus1Img.src = "./img/cactus1.png";
@@ -172,6 +216,14 @@ window.onload = function() {
     bird2Img = new Image();
     bird2Img.src = "./img/bird2.png";
 
+    // Load ground texture
+    trackImg = new Image();
+    trackImg.src = "./img/track.png";
+
+    // Load cloud sprite
+    cloudImg = new Image();
+    cloudImg.src = "./img/cloud.png";
+
     // Start the main game loop
     requestAnimationFrame(update);
 
@@ -180,6 +232,16 @@ window.onload = function() {
 
     // Listen for keyboard input from the player
     document.addEventListener("keydown", moveDino);
+
+    // Detect when the player releases a key
+    document.addEventListener("keyup", stopDucking);
+
+    // Stop ducking when the Down Arrow is released
+function stopDucking(e) {
+    if (e.code === "ArrowDown") {
+        isDucking = false;
+    }
+}
 
     // Listen for restart button clicks
     document.getElementById("restartBtn").addEventListener("click", restartGame);
@@ -202,6 +264,8 @@ function update() {
     // Clear the previous frame to prevent overlapping images
     context.clearRect(0, 0, board.width, board.height);
 
+    // Draw the animated environment
+    drawEnvironment();
 
     // ---------- Dinosaur Physics ----------
 
@@ -256,8 +320,10 @@ function update() {
             cactus.height
         );
 
-        // Check whether the dinosaur has collided with a cactus - if Dino touches cactus, game over
-        if (detectCollision(dino, cactus)) {
+        // Check for collisions with obstacles
+        if (!gameOver && detectCollision(dino, cactus)) {
+
+            // End the game
             gameOver = true;
 
             // Play collision sound
@@ -267,22 +333,39 @@ function update() {
             // Show restart button
             document.getElementById("restartBtn").style.display = "block";
 
-            // Replace the dinosaur sprite with the death sprite
-            dinoImg = new Image();
-            dinoImg.src = "./img/dino-dead.png";
-
-            // Draw the death sprite once the image has loaded
-            dinoImg.onload = function() {
-                context.drawImage(
-                    dinoImg,
-                    dino.x,
-                    dino.y,
-                    dino.width,
-                    dino.height
-                );
-            }
+            // Select the dead dinosaur sprite
+            dinoImg = dinoDeadImg;
         }
     }
+
+    // ---------- Game Over Screen ----------
+
+if (gameOver) {
+
+    // Remove the previous dinosaur sprite
+    context.clearRect(
+        dino.x,
+        dino.y,
+        dino.width,
+        dino.height
+    );
+
+    // Draw the dead dinosaur sprite
+    context.drawImage(
+        dinoDeadImg,
+        dino.x,
+        dino.y + dino.height - dinoHeight,
+        dinoWidth,
+        dinoHeight
+    );
+
+    // Display the game over screen
+    drawGameOver();
+
+    // Stop updating the game
+    return;
+}
+
 
     // ---------- Score System ----------
 
@@ -314,30 +397,110 @@ function update() {
 
     // Display high score
     context.fillText("HI: " + highScore, boardWidth - 180, 20);
+    
 }
 
-// Updates the dinosaur sprite based on its movement
-function animateDino() {
+// ==================== ENVIRONMENT ANIMATION ====================
 
-    // Display jumping sprite when airborne
-    if (dino.y < dinoY) {
-        dinoImg = dinoJumpImg;
-    } else {
+// Draw and animate the ground and clouds
+function drawEnvironment() {
 
-        // Increase animation counter
-        animationCounter++;
+    // Move the ground towards the left
+    trackX += velocityX;
 
-        // Switch running frames
-        if (animationCounter >= animationSpeed) {
-            animationFrame = (animationFrame + 1) % 2;
-            animationCounter = 0;
+    // Reset the ground position for seamless scrolling
+    if (trackX <= -trackWidth) {
+        trackX += trackWidth;
+    }
+
+    // Draw two ground textures to create a continuous track
+    if (trackImg.complete && trackImg.naturalWidth > 0) {
+        context.drawImage(
+            trackImg,
+            trackX,
+            boardHeight - trackHeight,
+            trackWidth,
+            trackHeight
+        );
+
+        context.drawImage(
+            trackImg,
+            trackX + trackWidth,
+            boardHeight - trackHeight,
+            trackWidth,
+            trackHeight
+        );
+    }
+
+    // Move and draw each cloud
+    for (let cloud of clouds) {
+
+        cloud.x -= cloudSpeed;
+
+        // Move the cloud back to the right after leaving the screen
+        if (cloud.x + cloudWidth < 0) {
+            cloud.x = boardWidth;
+            cloud.y = 30 + Math.random() * 100;
         }
 
-        // Select the current running sprite
-        if (animationFrame == 0) {
-            dinoImg = dinoRun1Img;
-        } else {
-            dinoImg = dinoRun2Img;
+        // Draw the visible portion of the cloud sprite
+        if (cloudImg.complete && cloudImg.naturalWidth > 0) {
+
+            // Darken the cloud so it is visible against the background
+            context.filter = "brightness(0.65)";
+
+            context.drawImage(
+                cloudImg,
+                2, 2, 82, 27,
+                cloud.x,
+                cloud.y,
+                cloudWidth,
+                cloudHeight
+            );
+
+            // Reset the filter for other game objects
+            context.filter = "none";
+        }
+    }
+}
+
+// Updates the dinosaur animation
+function animateDino() {
+
+    // Update animation frame counter
+    animationCounter++;
+
+    if (animationCounter >= animationSpeed) {
+        animationFrame = (animationFrame + 1) % 2;
+        animationCounter = 0;
+    }
+
+    // Ducking animation
+    if (isDucking) {
+        dino.width = duckWidth;
+        dino.height = duckHeight;
+        dino.y = boardHeight - duckHeight;
+
+        dinoImg = animationFrame === 0
+            ? dinoDuck1Img
+            : dinoDuck2Img;
+    }
+
+    // Normal dinosaur movement
+    else {
+        dino.width = dinoWidth;
+        dino.height = dinoHeight;
+
+        // Jumping animation
+        if (dino.y < dinoY) {
+            dinoImg = dinoJumpImg;
+        }
+
+        // Running animation
+        else {
+            dinoImg = animationFrame === 0
+                ? dinoRun1Img
+                : dinoRun2Img;
         }
     }
 }
@@ -354,7 +517,7 @@ function moveDino(e) {
 
     // Allow jumping using the Space or Up Arrow key
     // The dinosaur must be on the ground before jumping
-    if ((e.code == "Space" || e.code == "ArrowUp") && dino.y == dinoY) {
+    if ((e.code == "Space" || e.code == "ArrowUp") && dino.y == dinoY && !isDucking) {
 
         // Negative vertical velocity moves the dinosaur upwards
         velocityY = -8;
@@ -365,9 +528,10 @@ function moveDino(e) {
     }
 
     // Check whether the player presses the Down Arrow key
-    else if (e.code == "ArrowDown" & dino.y == dinoY) {
+    else if (e.code == "ArrowDown" && dino.y == dinoY) {
 
-        // TODO: Implement dinosaur ducking functionality
+        // Activate ducking
+        isDucking = true;
     }
 }
 
@@ -448,12 +612,57 @@ function detectCollision(a, b) {
            a.y + a.height - padding > b.y + padding;
 }
 
+// ==================== GAME OVER SCREEN ====================
+
+// Display the game over screen
+function drawGameOver() {
+
+    // Add a transparent dark overlay
+    context.fillStyle = "rgba(0, 0, 0, 0.15)";
+    context.fillRect(0, 0, boardWidth, boardHeight);
+
+    // Configure text appearance
+    context.fillStyle = "#333";
+    context.textAlign = "center";
+    context.font = "bold 40px courier";
+
+    // Display game over heading
+    context.fillText(
+        "GAME OVER",
+        boardWidth / 2,
+        boardHeight / 2 - 50
+    );
+
+    // Display final score and high score
+    context.font = "22px courier";
+
+    context.fillText(
+        "Final Score: " + score,
+        boardWidth / 2,
+        boardHeight / 2
+    );
+
+    context.fillText(
+        "High Score: " + highScore,
+        boardWidth / 2,
+        boardHeight / 2 + 35
+    );
+
+    // Reset text alignment
+    context.textAlign = "left";
+}
+
 // Restart the game
 function restartGame() {
 
     // Reset game state
     gameOver = false;
     score = 0;
+
+    // Reset ducking state and dimensions
+    isDucking = false;
+    dino.width = dinoWidth;
+    dino.height = dinoHeight;
 
     // Reset dinosaur
     dino.y = dinoY;
@@ -469,6 +678,15 @@ function restartGame() {
     // Reset animation
     animationFrame = 0;
     animationCounter = 0;
+
+    // Reset environment positions
+    trackX = 0;
+
+    clouds = [
+        { x: 200, y: 60 },
+        { x: 600, y: 100 },
+        { x: 1000, y: 45 }
+    ];
 
     // Hide restart button
     document.getElementById("restartBtn").style.display = "none";
