@@ -23,6 +23,11 @@ This project was developed to practise JavaScript game development, animation, c
 - 🎨 Sprite-based graphics using the HTML Canvas API.
 - 🔊 Jumping, collision and score milestone sound effects.
 - 🏆 Persistent high score system using local storage.
+- 🌙 Automatic day and night cycle that changes every 500 points.
+- ⭐ Nighttime environment featuring a crescent moon and randomly positioned stars.
+- 🎨 Dynamic background, sprite and text colours based on the time of day.
+- ☁️ Clouds during daytime and stars during nighttime.
+- ☀️ Automatically resets to daytime when restarting the game.
 
 ## 🕹️ Controls
 
@@ -77,12 +82,6 @@ This project was developed to practise JavaScript game development, animation, c
 2. Open the project folder in Visual Studio Code.
 3. Open `index.html` using Live Server or a web browser.
 4. Start playing!
-
-## 🔮 Future Improvements
-
-- [ ] 🌗 Implement a day and night cycle.
-- [ ] ⏸️ Add pause and resume functionality.
-
 
 ## 👨‍💻 Author
 
