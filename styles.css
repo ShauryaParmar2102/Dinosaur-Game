@@ -7,3 +7,34 @@ body {
     background-color: lightgray;
     border-bottom: 1px solid black;
 }
+
+/* Restart game button */
+#restartBtn {
+    display: none;
+    margin: 20px auto;
+    padding: 10px 20px;
+    font-family: courier, monospace;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Change colour when hovering over the button */
+#restartBtn:hover {
+    background-color: #555;
+}
+
+/* Change colour when clicking the button */
+#restartBtn:active {
+    background-color: #222;
+}
+
+#board {
+    max-width: 95%;
+    height: auto;
+}
