@@ -57,16 +57,16 @@ This project was developed to practise JavaScript game development, animation, c
 
 ## 🔮 Future Improvements
 
-- [ ] Add dinosaur ducking and ducking animations.
-- [ ] Introduce flying bird obstacles.
-- [ ] Implement a high score system using local storage.
-- [ ] Add jumping and collision sound effects.
-- [ ] Gradually increase the game difficulty.
-- [ ] Add an animated ground and moving clouds.
-- [ ] Implement a day and night cycle.
-- [ ] Add pause and resume functionality.
-- [ ] Add mobile touch controls.
-- [ ] Add a game over screen.
+- [ ] 🦖 Add dinosaur ducking and ducking animations.
+- [ ] 🐦 Introduce flying bird obstacles.
+- [ ] 🏆 Implement a high score system using local storage.
+- [ ] 🔊 Add jumping and collision sound effects.
+- [ ] 📈 Gradually increase the game difficulty.
+- [ ] ☁️ Add an animated ground and moving clouds.
+- [ ] 🌗 Implement a day and night cycle.
+- [ ] ⏸️ Add pause and resume functionality.
+- [ ] 📱 Add mobile touch controls.
+- [ ] 💀 Add a game over screen.
 
 ## 👨‍💻 Author
 
