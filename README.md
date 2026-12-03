@@ -1,0 +1,77 @@
+# 🦖 Chrome Dinosaur Game
+
+A recreation of the classic Chrome Dinosaur Game, developed using HTML, CSS and JavaScript. The player controls a dinosaur that must jump over randomly generated cactus obstacles while attempting to achieve the highest possible score.
+
+This project was developed to practise JavaScript game development, animation, collision detection and game state management.
+
+## 🛠️ Technologies Used
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+
+## 🎮 Features
+
+- 🦖 Animated dinosaur running sprites.
+- ⬆️ Jumping mechanics with gravity and a jumping sprite.
+- 🌵 Randomly generated cactus obstacles.
+- 💥 Collision detection with adjustable hitboxes.
+- 💀 Game over state and dinosaur death sprite.
+- 🏆 Real-time scoring system.
+- 🔄 Restart functionality without refreshing the webpage.
+- 🎨 Sprite-based graphics using the HTML Canvas API.
+- 🔊 Jumping, collision and score milestone sound effects.
+- 🏆 Persistent high score system using local storage.
+
+## 🕹️ Controls
+
+| Control | Action |
+|---|---|
+| Spacebar | Jump |
+| Up Arrow | Jump |
+| Restart Game Button | Restart the game |
+
+## 🧠 Skills Learned and Practised
+
+- 🌐 Using `window.onload` to initialise the game after the webpage loads.
+- 🎨 Drawing images and objects using the HTML Canvas API.
+- 🔄 Creating a game loop using `requestAnimationFrame()`.
+- 🧲 Implementing gravity and velocity-based movement.
+- 🎞️ Creating sprite animations using frame counters.
+- 💥 Implementing AABB collision detection.
+- 🎯 Adjusting collision hitboxes to improve gameplay.
+- 🎲 Generating random obstacles using `Math.random()`.
+- 📦 Managing arrays and JavaScript objects.
+- ⌨️ Handling keyboard input and event listeners.
+- 🖥️ DOM manipulation using JavaScript.
+- 🎮 Managing and resetting game states.
+- 🐛 Debugging JavaScript errors using browser developer tools.
+- 📝 Writing code comments and documentation.
+- 🔀 Using Git and GitHub for version control.
+- 🎵 Using the JavaScript Audio API.
+- 🎚️ Controlling audio volume and playback.
+- 🔊 Triggering sound effects based on game events.
+
+## 🚀 How to Run
+
+1. Clone or download this repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` using Live Server or a web browser.
+4. Start playing!
+
+## 🔮 Future Improvements
+
+- [ ] 🦖 Add dinosaur ducking and ducking animations.
+- [ ] 🐦 Introduce flying bird obstacles.
+- [ ] 🏆 Implement a high score system using local storage.
+- [ ] 📈 Gradually increase the game difficulty.
+- [ ] ☁️ Add an animated ground and moving clouds.
+- [ ] 🌗 Implement a day and night cycle.
+- [ ] ⏸️ Add pause and resume functionality.
+- [ ] 📱 Add mobile touch controls.
+- [ ] 💀 Add a game over screen.
+
+## 👨‍💻 Author
+
+Made by **Shaurya Parmar**
