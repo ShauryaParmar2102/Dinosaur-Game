@@ -22,6 +22,7 @@ This project was developed to practise JavaScript game development, animation, c
 - 🔄 Restart functionality without refreshing the webpage.
 - 🎨 Sprite-based graphics using the HTML Canvas API.
 - 🔊 Jumping, collision and score milestone sound effects.
+- 🏆 Persistent high score system using local storage.
 
 ## 🕹️ Controls
 
