@@ -126,6 +126,10 @@ let gravity = .35;
 // Tracks whether the player has lost the game
 let gameOver = false;
 
+
+// Tracks whether the game is paused
+let isPaused = false;
+
 // Stores the player's current score
 let score = 0;
 
@@ -233,6 +237,9 @@ window.onload = function() {
     // Listen for keyboard input from the player
     document.addEventListener("keydown", moveDino);
 
+    // Listen for pause and resume controls
+document.addEventListener("keydown", togglePause);
+
     // Detect when the player releases a key
     document.addEventListener("keyup", stopDucking);
 
@@ -250,16 +257,20 @@ function stopDucking(e) {
 
 // ==================== GAME LOOP (UPDATE FUNCTION)====================
 
-// Updates the game objects and renders each frame
 function update() {
 
-    // Stop updating the game if the player has lost
+    // Stop the game loop after game over
     if (gameOver) {
         return;
     }
 
     // Request the next animation frame
     requestAnimationFrame(update);
+
+    // Prevent game updates while paused
+    if (isPaused) {
+        return;
+    }
 
     // Clear the previous frame to prevent overlapping images
     context.clearRect(0, 0, board.width, board.height);
@@ -510,8 +521,8 @@ function animateDino() {
 // Handles keyboard input for dinosaur movement
 function moveDino(e) {
 
-    // Prevent the player from moving after losing
-    if (gameOver) {
+    // Prevent movement while paused or after game over
+    if (gameOver || isPaused) {
         return;
     }
 
@@ -540,8 +551,8 @@ function moveDino(e) {
 // Randomly generates cactus and bird obstacles
 function placeCactus() {
 
-    // Prevent obstacles from spawning after game over
-    if (gameOver) {
+    // Prevent obstacles from spawning while paused or after game over
+    if (gameOver || isPaused) {
         return;
     }
 
@@ -650,6 +661,50 @@ function drawGameOver() {
 
     // Reset text alignment
     context.textAlign = "left";
+}
+
+// ==================== PAUSE AND RESUME ====================
+
+// Toggle the game's paused state
+function togglePause(e) {
+
+    // Only toggle pause when P is pressed
+    if (e.code !== "KeyP" || gameOver || e.repeat) {
+        return;
+    }
+
+    isPaused = !isPaused;
+
+    // Display pause screen
+    if (isPaused) {
+
+        // Add transparent overlay
+        context.fillStyle = "rgba(0, 0, 0, 0.25)";
+        context.fillRect(0, 0, boardWidth, boardHeight);
+
+        // Display pause heading
+        context.fillStyle = "#333";
+        context.textAlign = "center";
+        context.font = "bold 40px courier";
+
+        context.fillText(
+            "PAUSED",
+            boardWidth / 2,
+            boardHeight / 2 - 20
+        );
+
+        // Display resume instructions
+        context.font = "22px courier";
+
+        context.fillText(
+            "Press P to Resume",
+            boardWidth / 2,
+            boardHeight / 2 + 25
+        );
+
+        // Reset text alignment
+        context.textAlign = "left";
+    }
 }
 
 // Restart the game
