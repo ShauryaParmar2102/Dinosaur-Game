@@ -43,6 +43,7 @@ This project was developed to practise JavaScript game development, animation, c
 - 🎯 Adjusting collision hitboxes to improve gameplay.
 - 🎲 Generating random obstacles using `Math.random()`.
 - 📦 Managing arrays and JavaScript objects.
+- 🧹 Removing off-screen objects using `.filter()`.
 - ⌨️ Handling keyboard input and event listeners.
 - 🖥️ DOM manipulation using JavaScript.
 - 🎮 Managing and resetting game states.
@@ -52,6 +53,23 @@ This project was developed to practise JavaScript game development, animation, c
 - 🎵 Using the JavaScript Audio API.
 - 🎚️ Controlling audio volume and playback.
 - 🔊 Triggering sound effects based on game events.
+- 💾 Using `localStorage` to store and retrieve high scores.
+- 🐦 Implementing multiple obstacle types.
+- 🦖 Implementing ducking mechanics and dynamic hitboxes.
+- ⚖️ Balancing gameplay difficulty and obstacle spawning.
+- 🌄 Implementing scrolling environments.
+- ☁️ Creating parallax scrolling effects.
+- 🔁 Creating seamless looping textures.
+- 🖥️ Rendering game over screens using the Canvas API.
+- 🎨 Creating transparent overlays.
+- 📍 Positioning and aligning canvas text.
+- 🖼️ Preloading sprite images.
+- 🎮 Rendering interfaces based on game states.
+
+## 📷 Screenshot
+<img width="1446" height="661" alt="image" src="https://github.com/user-attachments/assets/1b300af1-1114-4518-9994-ec612f926335" />
+
+
 
 ## 🚀 How to Run
 
@@ -62,14 +80,9 @@ This project was developed to practise JavaScript game development, animation, c
 
 ## 🔮 Future Improvements
 
-- [ ] 🦖 Add dinosaur ducking and ducking animations.
-- [ ] 🐦 Introduce flying bird obstacles.
-- [ ] 🏆 Implement a high score system using local storage.
-- [ ] 📈 Gradually increase the game difficulty.
-- [ ] ☁️ Add an animated ground and moving clouds.
 - [ ] 🌗 Implement a day and night cycle.
 - [ ] ⏸️ Add pause and resume functionality.
-- [ ] 💀 Add a game over screen.
+
 
 ## 👨‍💻 Author
 
