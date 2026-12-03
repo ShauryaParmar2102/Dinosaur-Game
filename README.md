@@ -69,7 +69,6 @@ This project was developed to practise JavaScript game development, animation, c
 - [ ] ☁️ Add an animated ground and moving clouds.
 - [ ] 🌗 Implement a day and night cycle.
 - [ ] ⏸️ Add pause and resume functionality.
-- [ ] 📱 Add mobile touch controls.
 - [ ] 💀 Add a game over screen.
 
 ## 👨‍💻 Author
