@@ -35,6 +35,7 @@ This project was developed to practise JavaScript game development, animation, c
 |---|---|
 | Spacebar | Jump |
 | Up Arrow | Jump |
+| Down Arrow | Crouch |
 | Restart Game Button | Restart the game |
 
 ## 🧠 Skills Learned and Practised
